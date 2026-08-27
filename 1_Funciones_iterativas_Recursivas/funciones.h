@@ -10,29 +10,36 @@
 
 #include <iostream>
 
-int sumaIterativa(int val){
-    int res;
+class Funciones{
 
-    for(int i =1; i<val; i++){
-        res += i;
+public:
+
+    int sumaIterativa(int n){
+        int res = 0;
+
+        for(int i =1; i<=n; i++){
+            res += i;
+        }
+
+        return res;
+
     }
 
-    return res;
+    int sumaRecursiva(int n){
+        return 1;
+    }
 
-}
-
-int sumaRecursiva(){
-
-
-}
-
-int sumaDirecta{
+    int sumaDirecta(int n){
+        return 1;
+    }
+    
+};
 
 
-}
+
+
 
 #endif 
-
 
 
 
