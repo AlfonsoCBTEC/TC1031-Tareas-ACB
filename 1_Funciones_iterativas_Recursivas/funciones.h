@@ -14,29 +14,28 @@ class Funciones{
 
 public:
 
-    int sumaIterativa(int n){
-        int res = 0;
+    long sumaIterativa(int n){
+        long res = 0;
 
-        for(int i =1; i<=n; i++){
+        for(long i =1; i<=n; i++){
             res += i;
         }
 
         return res;
-
     }
 
-    int sumaRecursiva(int n){
-        return 1;
+    long sumaRecursiva(int n){
+        if(n<=0) return 0;
+        if(n == 1) return 1;
+
+        return n + sumaRecursiva(n-1);
     }
 
-    int sumaDirecta(int n){
-        return 1;
+    long sumaDirecta(int n){
+        return (n*(n+1))/2;
     }
     
 };
-
-
-
 
 
 #endif 
