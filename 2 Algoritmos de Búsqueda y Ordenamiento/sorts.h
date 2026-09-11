@@ -1,7 +1,7 @@
 /*
- * funciones.h
+ * sorts.h
  *
- *  Created on: 01/09/2026
+ *  Created on: 10/09/2026
  *      Author: Alfonso Carranza Bassoco
  */
 
@@ -23,8 +23,17 @@ public:
     int busqBinaria(vector<T>& v, T valor);
 
 private:
-    
+    void mergeSplit(vector<T>& v, vector<T>& temp, int low, int high);
+    void mergeArray(vector<T>& v, vector<T>& temp, int low, int mid, int high);
+    void swap(vector<T>& v, int i, int j);
 };
+
+template <class T>
+void Sorts<T>::swap(vector<T>& v, int i, int j) {
+    T aux = v[i];
+    v[i] = v[j];
+    v[j] = aux;
+}
 
 template <class T>
 void Sorts<T>::ordenaSeleccion(vector<T>& v) {
