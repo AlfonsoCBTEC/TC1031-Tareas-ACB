@@ -37,12 +37,31 @@ void Sorts<T>::swap(vector<T>& v, int i, int j) {
 
 template <class T>
 void Sorts<T>::ordenaSeleccion(vector<T>& v) {
-    // implementar
+    int n = v.size();
+    for (int i = 0; i < n - 1; i++) {
+        int pos = i;
+        for (int j = i + 1; j < n; j++) {
+            if (v[j] < v[pos]) {
+                pos = j;
+            }
+        }
+
+        if (pos != i) {
+            swap(v, i, pos);
+        }
+    }
 }
 
 template <class T>
 void Sorts<T>::ordenaBurbuja(vector<T>& v) {
-    // implementar
+    int n = v.size();
+    for (int i = n - 1; i > 0; i--) {
+        for (int j = 0; j < i; j++) {
+            if (v[j] > v[j + 1]) {
+                swap(v, j, j + 1);
+            }
+        }
+    }
 }
 
 template <class T>
