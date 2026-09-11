@@ -65,9 +65,60 @@ void Sorts<T>::ordenaBurbuja(vector<T>& v) {
 }
 
 template <class T>
-void Sorts<T>::ordenaMerge(vector<T>& v) {
-    // implementar
+void Sorts<T>::mergeArray(vector<T>& v, vector<T>& temp, int low, int mid, int high) {
+    int i = low;
+    int j = mid + 1;
+    
+    int k = low;
+
+    while (i <= mid && j <= high) {
+        if (v[i] <= v[j]) {
+            temp[k] = v[i];
+            i++;
+        } else {
+            temp[k] = v[j];
+            j++;
+        }
+        k++;
+    }
+
+    while (i <= mid) {
+        temp[k] = v[i];
+        i++;
+        k++;
+    }
+
+    while (j <= high) {
+        temp[k] = v[j];
+        j++;
+        k++;
+    }
+
+    for (int p = low; p <= high; p++) {
+        v[p] = temp[p];
+    }
 }
+
+template <class T>
+void Sorts<T>::mergeSplit(vector<T>& v, vector<T>& temp, int low, int high) {
+    if (low >= high) {
+        return;
+    }
+    int mid = low + (high - low) / 2;
+    mergeSplit(v, temp, low, mid);
+    mergeSplit(v, temp, mid + 1, high);
+    mergeArray(v, temp, low, mid, high);
+}
+
+template <class T>
+void Sorts<T>::ordenaMerge(vector<T>& v) {
+    if (v.empty()) {
+        return;
+    }
+    vector<T> temp(v.size());
+    mergeSplit(v, temp, 0, v.size() - 1);
+}
+
 
 template <class T>
 int Sorts<T>::busqSecuencial(vector<T>& v, T valor) {
