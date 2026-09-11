@@ -71,14 +71,30 @@ void Sorts<T>::ordenaMerge(vector<T>& v) {
 
 template <class T>
 int Sorts<T>::busqSecuencial(vector<T>& v, T valor) {
-    // implementar
+    for (int i = 0; i < v.size(); i++) {
+        if (v[i] == valor) {
+            return i;
+        }
+    }
     return -1;
 }
 
 template <class T>
 int Sorts<T>::busqBinaria(vector<T>& v, T valor) {
-    // implementar
+    int low = 0;
+    int high = v.size() - 1;
+
+    while (low <= high) {
+        int mid =low + (high - low) / 2;
+        if (v[mid] == valor) {
+            return mid;
+        } else if (v[mid] < valor) {
+            low = mid + 1;
+        } else {
+            high = mid - 1;
+        }
+    }
     return -1;
 }
 
-#endif
+#endif /* SORTS_H_ */
