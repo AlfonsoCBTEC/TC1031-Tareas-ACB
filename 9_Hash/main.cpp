@@ -13,7 +13,6 @@
 
 using namespace std;
 
-
 unsigned int myHash(const string s) {
 	unsigned int acum = 0;
 	for (unsigned int i = 0; i < s.size(); i++) {
