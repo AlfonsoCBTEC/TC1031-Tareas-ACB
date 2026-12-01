@@ -137,4 +137,28 @@ Value Quadratic<Key, Value>::get(const Key k) {
     return Value();
 }
 
+template <class Key, class Value>
+void Quadratic<Key, Value>::clear() {
+    count = 0;
+
+    for (unsigned int i = 0; i < size; i++) {
+        keys[i] = initialValue;
+        values[i] = Value();
+    }
+}
+
+template <class Key, class Value>
+std::string Quadratic<Key, Value>::toString() const {
+    std::stringstream aux;
+
+    for (unsigned int i = 0; i < size; i++) {
+        if (keys[i] != initialValue) {
+            aux << "(" << i << " " << keys[i]
+                << " : " << values[i] << ") ";
+        }
+    }
+
+    return aux.str();
+}
+
 #endif /* QUADRATIC_H_ */
