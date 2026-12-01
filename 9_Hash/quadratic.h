@@ -1,1 +1,61 @@
+#ifndef QUADRATIC_H_
+#define QUADRATIC_H_
 
+#include <string>
+#include <sstream>
+
+template <class Key, class Value>
+class Quadratic {
+private:
+    unsigned int (*func)(const Key);
+    unsigned int size;
+    unsigned int count;
+
+    Key *keys;
+    Key initialValue;
+    Value *values;
+
+    long indexOf(const Key) const;
+
+public:
+    Quadratic(unsigned int, Key, unsigned int (*f)(const Key));
+    ~Quadratic();
+    bool full() const;
+    bool put(Key, Value);
+    bool contains(const Key) const;
+    Value get(const Key);
+    void clear();
+    std::string toString() const;
+};
+
+template <class Key, class Value>
+Quadratic<Key, Value>::Quadratic(unsigned int sze, Key init,
+                                unsigned int (*f)(const Key)) {
+    size = sze;
+    keys = new Key[size];
+    values = new Value[size];
+    initialValue = init;
+
+    for (unsigned int i = 0; i < size; i++) {
+        keys[i] = init;
+        values[i] = Value();
+    }
+
+    func = f;
+    count = 0;
+}
+
+template <class Key, class Value>
+Quadratic<Key, Value>::~Quadratic() {
+    delete [] keys;
+    keys = 0;
+
+    delete [] values;
+    values = 0;
+
+    size = 0;
+    func = 0;
+    count = 0;
+}
+
+#endif /* QUADRATIC_H_ */
