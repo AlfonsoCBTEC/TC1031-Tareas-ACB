@@ -58,4 +58,38 @@ Quadratic<Key, Value>::~Quadratic() {
     count = 0;
 }
 
+template <class Key, class Value>
+bool Quadratic<Key, Value>::full() const {
+    return (count == size);
+}
+
+template <class Key, class Value>
+long Quadratic<Key, Value>::indexOf(const Key k) const {
+    unsigned int i, start;
+
+    start = func(k) % size;
+
+    for (unsigned int j = 0; j < size; j++) {
+        i = (start + j * j) % size;
+
+        if (keys[i] == initialValue) {
+            return -1;
+        }
+
+        if (keys[i] == k) {
+            return i;
+        }
+    }
+
+    return -1;
+}
+
+template <class Key, class Value>
+bool Quadratic<Key, Value>::contains(const Key k) const {
+    long pos;
+
+    pos = indexOf(k);
+    return (pos != -1);
+}
+
 #endif /* QUADRATIC_H_ */
