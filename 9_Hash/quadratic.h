@@ -92,4 +92,49 @@ bool Quadratic<Key, Value>::contains(const Key k) const {
     return (pos != -1);
 }
 
+template <class Key, class Value>
+bool Quadratic<Key, Value>::put(Key k, Value v) {
+    unsigned int i, start;
+    long pos;
+
+    pos = indexOf(k);
+
+    if (pos != -1) {
+        values[pos] = v;
+        return true;
+    }
+
+    if (full()) {
+        return false;
+    }
+
+    start = func(k) % size;
+
+    for (unsigned int j = 0; j < size; j++) {
+        i = (start + j * j) % size;
+
+        if (keys[i] == initialValue) {
+            keys[i] = k;
+            values[i] = v;
+            count++;
+            return true;
+        }
+    }
+
+    return false;
+}
+
+template <class Key, class Value>
+Value Quadratic<Key, Value>::get(const Key k) {
+    long pos;
+
+    pos = indexOf(k);
+
+    if (pos != -1) {
+        return values[pos];
+    }
+
+    return Value();
+}
+
 #endif /* QUADRATIC_H_ */
